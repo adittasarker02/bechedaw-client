@@ -63,7 +63,7 @@ export default function Hero() {
               ? [0, 1, 2].map((i) => <Skeleton key={i} className="h-56 w-[7.2rem] sm:w-52" style={{ marginTop: DROP[i] }} />)
               : tags.map((l, i) => <HangingTag key={l._id} listing={l} index={i} />)}
           </div>
-          <svg viewBox="0 0 120 120" className="spin-slow absolute -bottom-14 right-2 hidden size-28 text-nil-900 sm:block" aria-hidden="true">
+          <svg viewBox="0 0 120 120" className="spin-slow absolute -bottom-40 left-10 hidden size-28 text-nil-900 sm:block" aria-hidden="true">
             <defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
             <circle cx="60" cy="60" r="56" fill="#fdf0cb" stroke="currentColor" strokeWidth="3" />
             <circle cx="60" cy="60" r="30" fill="none" stroke="currentColor" strokeWidth="2" />
