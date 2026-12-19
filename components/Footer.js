@@ -18,7 +18,8 @@ export default function Footer() {
   const social = [[XIcon, "X"], [FacebookIcon, "Facebook"], [InstagramIcon, "Instagram"], [YoutubeIcon, "YouTube"]];
 
   return (
-    <footer className="mt-24 bg-nil-950 text-nil-100">
+    <footer className="relative mt-28 bg-nil-950 text-nil-100">
+      <div className="bunting absolute inset-x-0 -top-9" aria-hidden="true" />
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
           <Logo light />

@@ -20,7 +20,8 @@ export function PageHeader({ title, text, action }) {
 
 export function StatCard({ label, sub, value, icon: Icon, loading, tone = "bg-nil-100 text-nil-800" }) {
   return (
-    <div className="card flex items-center gap-4 p-5">
+    <div className="notch flex items-center gap-4 p-5">
+      <span className="absolute right-[7px] top-[7px] size-2.5 rounded-full border-2 border-nil-950 bg-paper" />
       <span className={`grid size-12 shrink-0 place-items-center rounded-xl ${tone}`}><Icon size={22} /></span>
       <div className="min-w-0">
         <p className="truncate text-sm text-mute">{label}</p>

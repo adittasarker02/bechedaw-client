@@ -40,11 +40,11 @@ export default function Hero() {
   const tags = (data || []).slice(0, 3);
 
   return (
-    <section className="relative overflow-hidden border-b-2 border-nil-950 bg-genda-100">
+    <section className="ledger relative overflow-hidden bg-genda-100">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:py-20">
         <div className="min-w-0">
-          <p className="badge badge-green mb-5 !text-sm"><ShieldCheck size={15} /> Every seller is verified by our team</p>
-          <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-6xl xl:text-7xl">
+          <p className="stamp stamp-green mb-6 !text-xs"><ShieldCheck size={15} /> Every seller is verified</p>
+          <h1 className="text-5xl font-extrabold sm:text-7xl xl:text-[5.5rem]">
             What you no longer need, someone nearby does.
           </h1>
           <p className="mt-6 max-w-lg text-lg text-nil-800">
@@ -63,9 +63,17 @@ export default function Hero() {
               ? [0, 1, 2].map((i) => <Skeleton key={i} className="h-56 w-[7.2rem] sm:w-52" style={{ marginTop: DROP[i] }} />)
               : tags.map((l, i) => <HangingTag key={l._id} listing={l} index={i} />)}
           </div>
+          <svg viewBox="0 0 120 120" className="spin-slow absolute -bottom-14 right-2 hidden size-28 text-nil-900 sm:block" aria-hidden="true">
+            <defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
+            <circle cx="60" cy="60" r="56" fill="#fdf0cb" stroke="currentColor" strokeWidth="3" />
+            <circle cx="60" cy="60" r="30" fill="none" stroke="currentColor" strokeWidth="2" />
+            <text fontSize="10" fontWeight="800" fill="currentColor"><textPath href="#ring" textLength="270" lengthAdjust="spacing">VERIFIED SELLERS · MODERATED LISTINGS · </textPath></text>
+            <path d="M46 61l10 10 20-22" fill="none" stroke="#17795a" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
           {!loading && tags.length === 0 && <p className="text-center text-mute">Featured items will hang here.</p>}
         </div>
       </div>
+      <div className="bunting" aria-hidden="true" />
     </section>
   );
 }

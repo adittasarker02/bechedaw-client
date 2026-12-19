@@ -1,4 +1,4 @@
-import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/bricolage-grotesque/wdth.css";
 import "@fontsource-variable/schibsted-grotesk";
 import "./globals.css";
 import { Toaster } from "sonner";
