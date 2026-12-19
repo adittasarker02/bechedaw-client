@@ -1,0 +1,71 @@
+"use client";
+
+import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
+import { ShieldCheck, ArrowRight } from "lucide-react";
+import { api } from "@/lib/api";
+import { useFetch } from "@/lib/hooks";
+import { money } from "@/lib/format";
+import { Skeleton } from "@/components/ui";
+
+const TILT = [-4, 2, -2];
+const DROP = [0, 28, 8];
+
+function HangingTag({ listing, index }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className="relative origin-top"
+      initial={reduce ? false : { opacity: 0, y: -60, rotate: TILT[index] * 3 }}
+      animate={{ opacity: 1, y: 0, rotate: TILT[index] }}
+      transition={{ type: "spring", stiffness: 60, damping: 8, delay: 0.25 + index * 0.18 }}
+      style={{ marginTop: DROP[index] }}
+    >
+      <span className="absolute -top-9 left-1/2 h-10 w-0.5 -translate-x-1/2 bg-nil-950" aria-hidden="true" />
+      <Link href={`/listings/${listing._id}`} className="tag block w-[7.2rem] bg-white shadow-[5px_5px_0_#f2ae1c] sm:w-52">
+        <span className="tag-hole" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={listing.images[0]} alt={listing.title} className="aspect-[4/3] w-full border-b-2 border-nil-950 object-cover" />
+        <span className="block p-3">
+          <span className="line-clamp-1 text-sm font-bold">{listing.title}</span>
+          <span className="font-display text-xl font-extrabold">{money(listing.price)}</span>
+        </span>
+      </Link>
+    </motion.div>
+  );
+}
+
+export default function Hero() {
+  const { data, loading } = useFetch(() => api("/listings/featured", { auth: false }), []);
+  const tags = (data || []).slice(0, 3);
+
+  return (
+    <section className="relative overflow-hidden border-b-2 border-nil-950 bg-genda-100">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:py-20">
+        <div className="min-w-0">
+          <p className="badge badge-green mb-5 !text-sm"><ShieldCheck size={15} /> Every seller is verified by our team</p>
+          <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-6xl xl:text-7xl">
+            What you no longer need, someone nearby does.
+          </h1>
+          <p className="mt-6 max-w-lg text-lg text-nil-800">
+            Bechedaw.com is a community marketplace for pre-owned goods. Listings are checked before they go live, payments are secure, and sellers earn reviews you can trust.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link href="/become-seller" className="btn btn-accent !min-h-12 !px-6">Start Selling</Link>
+            <Link href="/listings" className="btn btn-outline !min-h-12 !px-6">Explore Listings <ArrowRight size={18} /></Link>
+          </div>
+        </div>
+
+        <div className="relative mx-auto w-full min-w-0 max-w-lg pt-8" aria-label="Featured listings">
+          <span className="absolute inset-x-0 top-8 h-0.5 bg-nil-950" aria-hidden="true" />
+          <div className="flex items-start justify-center gap-4 sm:gap-6">
+            {loading
+              ? [0, 1, 2].map((i) => <Skeleton key={i} className="h-56 w-[7.2rem] sm:w-52" style={{ marginTop: DROP[i] }} />)
+              : tags.map((l, i) => <HangingTag key={l._id} listing={l} index={i} />)}
+          </div>
+          {!loading && tags.length === 0 && <p className="text-center text-mute">Featured items will hang here.</p>}
+        </div>
+      </div>
+    </section>
+  );
+}
