@@ -10,6 +10,7 @@ import { useFetch, useUser, post } from "@/lib/hooks";
 import { money, CONDITIONS, date } from "@/lib/format";
 import { ErrorState, Skeleton, Stars, StatusBadge, Spinner } from "./ui";
 import { ListingGrid } from "./ListingCard";
+import Backdrop from "./Backdrop";
 
 export default function ListingDetails() {
   const { id } = useParams();
@@ -52,10 +53,11 @@ export default function ListingDetails() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <nav className="mb-6 text-sm text-mute" aria-label="Breadcrumb">
+      <Backdrop src="/bg/details.webp" wash="rgba(255,255,255,0.1)" />
+      <nav className="mb-6 w-fit rounded-full bg-white/85 px-4 py-1.5 text-sm text-mute" aria-label="Breadcrumb" aria-label="Breadcrumb">
         <Link href="/listings" className="hover:underline">Listings</Link> / <Link href={`/categories/${l.categoryId}`} className="hover:underline">{l.category?.name}</Link>
       </nav>
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid gap-10 rounded-3xl border-2 border-nil-950 bg-white/90 p-5 shadow-[6px_6px_0_#f2ae1c] backdrop-blur-[2px] sm:p-8 lg:grid-cols-2">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={l.images[active]} alt={l.title} className="aspect-[4/3] w-full rounded-2xl border-2 border-nil-950 object-cover" />
@@ -112,7 +114,7 @@ export default function ListingDetails() {
       </div>
 
       {l.related?.length > 0 && (
-        <section className="mt-20">
+        <section className="mt-14 rounded-3xl border-2 border-nil-950 bg-white/90 p-5 sm:p-8">
           <h2 className="mb-6 text-2xl font-extrabold">More in {l.category?.name}</h2>
           <ListingGrid items={l.related} count={4} />
         </section>

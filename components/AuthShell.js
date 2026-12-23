@@ -15,7 +15,7 @@ export default function AuthShell({ title, subtitle, children, footer }) {
           </ul>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/products/sofa-set.svg" alt="" className="absolute -bottom-10 -right-16 w-96 rotate-6 rounded-2xl border-2 border-nil-950 opacity-90" />
+        <img src="/products/sofa-set.jpg" alt="" className="absolute -bottom-10 -right-16 w-96 rotate-6 rounded-2xl border-2 border-nil-950 opacity-90" />
       </aside>
       <section className="flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md">

@@ -18,7 +18,7 @@ export default function About() {
           <p>So we built one organised place for pre-owned goods: searchable, moderated, and backed by online payments instead of cash handed over in a stranger's car.</p>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/products/sofa-set.svg" alt="" className="w-full rounded-2xl border-2 border-nil-950 shadow-[6px_6px_0_#f2ae1c]" />
+        <img src="/products/sofa-set.jpg" alt="" className="w-full rounded-2xl border-2 border-nil-950 shadow-[6px_6px_0_#f2ae1c]" />
       </div>
       <ul className="mt-14 grid gap-5 md:grid-cols-3">
         {facts.map(([t, d]) => <li key={t} className="card p-6"><h2 className="text-xl font-bold">{t}</h2><p className="mt-2 text-sm text-mute">{d}</p></li>)}

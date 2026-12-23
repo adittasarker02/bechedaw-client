@@ -69,4 +69,4 @@ No secret is committed. `.env*` files are git-ignored.
 
 ## Notes
 
-- Product pictures in the seed data are generated flat illustrations (`scripts/gen-images.mjs`). Sellers upload real photos from the dashboard.
+- Product pictures are real photos in `public/products/<slug>.jpg`; the seed points to them. Page backgrounds are in `public/bg/`. Sellers upload their own photos from the dashboard.

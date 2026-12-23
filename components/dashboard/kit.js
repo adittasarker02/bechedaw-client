@@ -9,7 +9,7 @@ export const PALETTE = ["#232d68", "#f2ae1c", "#17795a", "#c3352b", "#7b8fb5", "
 export function PageHeader({ title, text, action }) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div>
+      <div className="rounded-xl bg-paper/80 px-3 py-1.5 -mx-3 -my-1.5">
         <h1 className="text-3xl font-extrabold">{title}</h1>
         {text && <p className="mt-1 text-mute">{text}</p>}
       </div>
@@ -20,13 +20,13 @@ export function PageHeader({ title, text, action }) {
 
 export function StatCard({ label, sub, value, icon: Icon, loading, tone = "bg-nil-100 text-nil-800" }) {
   return (
-    <div className="notch flex items-center gap-4 p-5">
+    <div className="notch flex items-center gap-3 p-4">
       <span className="absolute right-[7px] top-[7px] size-2.5 rounded-full border-2 border-nil-950 bg-paper" />
-      <span className={`grid size-12 shrink-0 place-items-center rounded-xl ${tone}`}><Icon size={22} /></span>
+      <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${tone}`}><Icon size={20} /></span>
       <div className="min-w-0">
-        <p className="truncate text-sm text-mute">{label}</p>
-        {loading ? <Skeleton className="mt-1 h-7 w-20" /> : <p className="font-display text-2xl font-extrabold break-words">{value}</p>}
-        {sub && !loading && <p className="truncate text-xs text-mute">{sub}</p>}
+        <p className="text-[13px] leading-tight text-mute">{label}</p>
+        {loading ? <Skeleton className="mt-1 h-7 w-20" /> : <p className="font-display whitespace-nowrap text-xl font-extrabold xl:text-2xl">{value}</p>}
+        {sub && !loading && <p className="text-xs leading-tight text-mute">{sub}</p>}
       </div>
     </div>
   );

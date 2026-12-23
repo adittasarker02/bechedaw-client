@@ -13,6 +13,7 @@ import NotificationBell from "@/components/NotificationBell";
 import { Avatar } from "@/components/Navbar";
 import { authClient } from "@/lib/auth-client";
 import { clearToken } from "@/lib/api";
+import Backdrop from "@/components/Backdrop";
 
 const NAV = {
   user: [
@@ -70,7 +71,7 @@ export default function DashboardShell({ user, children }) {
   );
 
   return (
-    <div className="min-h-screen bg-paper lg:grid lg:grid-cols-[16rem_1fr]">
+    <div className="isolate min-h-screen bg-paper lg:grid lg:grid-cols-[16rem_1fr]">
       <aside className="sticky top-0 hidden h-screen lg:block">{sidebar}</aside>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
@@ -92,7 +93,11 @@ export default function DashboardShell({ user, children }) {
             </div>
           </div>
         </header>
-        <main className="p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="relative p-4 sm:p-6 lg:p-8">
+          {pathname === "/dashboard/seller" && <Backdrop src="/bg/seller.webp" wash="rgba(244,246,249,0.3)" className="lg:left-64" />}
+          {pathname === "/dashboard/admin" && <Backdrop src="/bg/admin-bg.svg" wash="rgba(244,246,249,0)" className="lg:left-64" />}
+          {children}
+        </main>
       </div>
     </div>
   );

@@ -40,7 +40,7 @@ export default function Hero() {
   const tags = (data || []).slice(0, 3);
 
   return (
-    <section className="ledger relative overflow-hidden bg-genda-100">
+    <section className="relative overflow-hidden bg-genda-100 bg-cover bg-center" style={{ backgroundImage: "url(/bg/hero-doodles.svg)" }}>
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:py-20">
         <div className="min-w-0">
           <p className="stamp stamp-green mb-6 !text-xs"><ShieldCheck size={15} /> Every seller is verified</p>

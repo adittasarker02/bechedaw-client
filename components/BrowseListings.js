@@ -1,5 +1,6 @@
 "use client";
 
+import Backdrop from "./Backdrop";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
@@ -106,6 +107,7 @@ export default function BrowseListings({ fixedCategory, title, intro }) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <Backdrop src="/bg/browse.webp" wash="rgba(244,246,249,0.35)" />
       <h1 className="text-4xl font-extrabold">{title || "Browse listings"}</h1>
       {intro && <p className="mt-2 max-w-2xl text-mute">{intro}</p>}
 
