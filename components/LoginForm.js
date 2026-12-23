@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
@@ -61,11 +60,6 @@ export default function LoginForm({ admin = false }) {
         <button className="btn btn-primary w-full" disabled={busy}>{busy && <Spinner className="size-4" />} Log in</button>
       </form>
       {!admin && <GoogleButton callbackURL={next} />}
-      {!admin && (
-        <p className="mt-6 rounded-xl border border-dashed border-nil-700 bg-nil-50 p-3 text-center text-sm">
-          Platform admin? <Link href="/admin-login" className="font-bold underline">Admin login</Link>
-        </p>
-      )}
     </AuthShell>
   );
 }
