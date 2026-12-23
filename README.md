@@ -2,9 +2,9 @@
 
 **Community Buy & Sell Marketplace for Pre-Owned Goods.** Next.js front end for Bechedaw.com: browse moderated listings, pay securely, and manage everything from role-based dashboards for buyers, sellers and admins.
 
-- **Live URL:** `https://YOUR-CLIENT.vercel.app` (replace after deploying)
-- **Server repository:** see `../server` (Express + MongoDB API)
-- **Live API:** `https://YOUR-SERVER.vercel.app`
+- **Live URL:** `https://bechedaw-client-livid.vercel.app/` 
+- **Server repository:** see `https://github.com/adittasarker02/bechedaw-server` 
+- **Live API:** `https://bechedaw-server-4dl6.vercel.app/`
 
 ## Purpose
 
